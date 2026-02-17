@@ -1,0 +1,26 @@
+<html>
+    <head></head>
+<body>
+    <h1>Count: <span id="countDisplay">0</span></h1>
+    <button onclick="inc()">Increment</button>
+    <button onclick="dec()">Decrement</button>
+    <script>
+        let count=0;
+        function inc(){
+            count++;
+            window.localStorage.setItem("count",count);
+            document.getElementById("countDisplay").innerText=count;
+        }
+        function dec(){
+            count--;
+            window.localStorage.setItem("count",count);
+            document.getElementById("countDisplay").innerText=count;
+        }
+        var counter = window.localStorage.getItem("count");
+        if(counter != null){
+            count = parseInt(counter);
+            document.getElementById("countDisplay").innerText=count;
+        }
+    </script>
+</body>
+    </html>

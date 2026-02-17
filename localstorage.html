@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<input type="text" id="todoInput">
+<button onclick="todolist()">Add Todo list</button>
+<ul id="d1"></ul>
+<script>
+var todos = [];
+var todolists = window.localStorage.getItem("todos");
+
+if(todolists != null)
+{
+    todos = JSON.parse(todolists);
+}
+function todolist()
+{
+    var items = document.getElementById("todoInput").value;
+    todos.push(items);
+    window.localStorage.setItem("todos", JSON.stringify(todos));
+    document.getElementById("todoInput").value = "";
+    genUI();
+}
+function genUI()
+{
+    var nli = document.getElementById("d1");
+    nli.innerHTML = "";
+    for(var i=0; i<todos.length; i++)
+    {
+        var li = document.createElement("li");
+        li.innerHTML = todos[i];
+        nli.appendChild(li);
+    }
+}
+genUI();
+console.log(todos);
+todos.splice(1, 1); 
+genUI(); 
+</script>
+</body>
+</html>
